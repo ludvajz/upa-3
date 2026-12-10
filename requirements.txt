@@ -1,0 +1,4 @@
+cassandra-driver==3.29.2
+neo4j==5.28.2
+pymongo==4.15.3
+tzdata==2025.2

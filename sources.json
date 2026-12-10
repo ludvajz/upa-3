@@ -1,0 +1,36 @@
+{
+  "cassandra": {
+    "title": "Přijaté faktury MHMP 2026",
+    "catalog": "https://lkod.cz/catalog/praha/datasets/https%3A%2F%2Fapi.lkod.cz%2Flod%2F03bdf7d6-a255-4e22-83f9-4b17b6822602%2Fcatalog%2Fbb7de0d8-56f7-46f2-9ab3-7352adc00ee7",
+    "files": [
+      {"name": "faktury-2026.json", "url": "https://opendata-storage.praha.eu/UCT_cerpani_rozpoctu/prijate_faktury/Zdroje/2026/Prijate_faktury_MHMP_2026.json"}
+    ]
+  },
+  "mongo": {
+    "title": "Zastávky a označníky PID",
+    "catalog": "https://lkod.cz/catalog/praha/datasets/https%3A%2F%2Fapi.lkod.cz%2Flod%2F03bdf7d6-a255-4e22-83f9-4b17b6822602%2Fcatalog%2F6ac8381f-ea19-4ea9-8949-92076809dc5a",
+    "files": [
+      {"name": "zastavky.json", "url": "https://data.pid.cz/stops/json/stops.json"}
+    ]
+  },
+  "neo4j": {
+    "title": "Jízdní řády PID",
+    "catalog": "https://lkod.cz/catalog/praha/datasets/https%3A%2F%2Fapi.lkod.cz%2Flod%2F03bdf7d6-a255-4e22-83f9-4b17b6822602%2Fcatalog%2F9a6a1d8e-45b9-41de-b9ae-0bcec7126876",
+    "files": [
+      {"name": "pid-gtfs.zip", "url": "https://data.pid.cz/PID_GTFS.zip"}
+    ]
+  },
+  "influx": {
+    "title": "Data ze srážkoměrných stanic",
+    "catalog": "https://lkod.cz/catalog/praha/datasets/https%3A%2F%2Fapi.lkod.cz%2Flod%2F03bdf7d6-a255-4e22-83f9-4b17b6822602%2Fcatalog%2F8d3050e6-ee3f-47b5-8989-56b021885241",
+    "files": [
+      {"name": "srazky-2021.csv", "url": "https://storage.golemio.cz/lkod/pvspvk/8d3050e6-ee3f-47b5-8989-56b021885241/a11defbf-a56c-45db-b678-89e3a2803e53-denni-srakove-uhrny-ze-srakomr_01-12-2021-mm.csv"},
+      {"name": "srazky-2022.csv", "url": "https://storage.golemio.cz/lkod/pvspvk/8d3050e6-ee3f-47b5-8989-56b021885241/Denn%C3%AD%20sr%C3%A1%C5%BEkov%C3%A9%20%C3%BAhrny%20ze%20sr%C3%A1%C5%BEkom%C4%9Br%C5%AF_01-12%202022%20v%20mm.csv"},
+      {"name": "srazky-2023.csv", "url": "https://storage.golemio.cz/lkod/pvspvk/8d3050e6-ee3f-47b5-8989-56b021885241/denni_uhrn_1-12-2023_mm.csv"},
+      {"name": "srazky-2024.csv", "url": "https://storage.golemio.cz/lkod/pvspvk/8d3050e6-ee3f-47b5-8989-56b021885241/denni-sra%C2%A1a%C2%BEkovac-aohrny-2024.csv"},
+      {"name": "srazky-2025-prubezne.csv", "url": "https://storage.golemio.cz/lkod/pvspvk/8d3050e6-ee3f-47b5-8989-56b021885241/denni-sra%C2%A1a%C2%BEkovac-aohrny-01_09-2025.csv"},
+      {"name": "srazky-2025.csv", "url": "https://storage.golemio.cz/lkod/pvspvk/8d3050e6-ee3f-47b5-8989-56b021885241/denni_uhrn_01-12-2025_mm.csv"},
+      {"name": "srazky-2026-prubezne.csv", "url": "https://storage.golemio.cz/lkod/pvspvk/8d3050e6-ee3f-47b5-8989-56b021885241/denni-sra%C2%A1a%C2%BEkovac-aohrny-01_09-2026.csv"}
+    ]
+  }
+}

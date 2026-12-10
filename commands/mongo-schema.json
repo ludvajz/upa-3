@@ -1,0 +1,6 @@
+{
+  "createIndexes": "stops",
+  "indexes": [
+    {"key": {"position": "2dsphere"}, "name": "position_2dsphere"}
+  ]
+}

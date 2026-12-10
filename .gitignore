@@ -1,0 +1,8 @@
+.env
+.data/
+__pycache__/
+*.pyc
+/report/
+/overeni/
+/upa/verify.py
+*.zip

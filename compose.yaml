@@ -1,0 +1,79 @@
+services:
+  cassandra:
+    image: cassandra:5.0.9
+    environment:
+      CASSANDRA_DC: dc1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      MAX_HEAP_SIZE: 1G
+    volumes:
+      - cassandra-data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD", "cqlsh", "-e", "SELECT release_version FROM system.local"]
+      interval: 5s
+      timeout: 8s
+      retries: 96
+      start_period: 120s
+
+  mongo:
+    image: mongo:8.0.23
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 8s
+      retries: 24
+
+  neo4j:
+    image: neo4j:5.26.25-community
+    environment:
+      NEO4J_AUTH: none
+      NEO4J_server_memory_heap_initial__size: 384m
+      NEO4J_server_memory_heap_max__size: 768m
+      NEO4J_server_memory_pagecache_size: 256m
+    volumes:
+      - neo4j-data:/data
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-a", "bolt://localhost:7687", "RETURN 1"]
+      interval: 5s
+      timeout: 12s
+      retries: 36
+      start_period: 20s
+
+  influx:
+    image: influxdb:2.7.12
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_ORG: upa
+      DOCKER_INFLUXDB_INIT_BUCKET: upa_rain
+      DOCKER_INFLUXDB_INIT_RETENTION: 0s
+      DOCKER_INFLUXDB_INIT_USERNAME: upa
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${UPA_INFLUX_PASSWORD:-upa-local-demo-password}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${UPA_INFLUX_TOKEN:-upa-local-demo-token}
+    volumes:
+      - influx-data:/var/lib/influxdb2
+      - influx-config:/etc/influxdb2
+    healthcheck:
+      test: ["CMD-SHELL", "influx bucket list --host http://localhost:8086 --org upa --token \"$$DOCKER_INFLUXDB_INIT_ADMIN_TOKEN\" --name upa_rain"]
+      interval: 5s
+      timeout: 8s
+      retries: 24
+
+  upa:
+    build: .
+    profiles: [tools]
+    entrypoint: ["python", "-m", "upa"]
+    environment:
+      UPA_INFLUX_TOKEN: ${UPA_INFLUX_TOKEN:-upa-local-demo-token}
+      PYTHONUNBUFFERED: 1
+      PYTHONDONTWRITEBYTECODE: 1
+    working_dir: /project
+    volumes:
+      - .:/project
+
+volumes:
+  cassandra-data:
+  mongo-data:
+  neo4j-data:
+  influx-data:
+  influx-config:
